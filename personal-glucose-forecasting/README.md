@@ -1,6 +1,6 @@
 # Personal Glucose Forecasting
 
-An end-to-end system that forecasts my own blood glucose 1 to 2 hours ahead, from raw sensor data to models to phone alarms. Over about 3 months (Aug to Nov 2026) I collected my own data, wrote an Android app to log a smartwatch over reverse-engineered Bluetooth, and trained and fairly tested more than 15 model versions.
+An end-to-end system that forecasts one participant's blood glucose 1 to 2 hours ahead, from raw sensor data to models to phone alarms. Over about 3 months (Aug to Nov 2026) I collected the participant's data, wrote an Android app to log a smartwatch over reverse-engineered Bluetooth, and trained and fairly tested more than 15 model versions.
 
 - **Best live model (1h / 2h):** RMSE 20.5 / 28.3 mg/dL, about 15% better than persistence.
 - **Best forecast (vs CGM, 2h):** RMSE 25.4 mg/dL (digital twin + hybrid blend) vs 27.6 for the live model and ~32 with no meal input.
@@ -8,7 +8,7 @@ An end-to-end system that forecasts my own blood glucose 1 to 2 hours ahead, fro
 - **Rigor:** every model scored with walk-forward or leave-one-day-out tests, using only what is known at forecast time. Most ideas did not beat the simple model, and I kept them out of production.
 
 > Research project only. Not medical advice; never use for insulin dosing.
-> No personal health data is included. See [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md) for the input format.
+> No personal health data or identifying details are included. See [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md) for the input format.
 
 ## Repo layout
 
@@ -26,8 +26,8 @@ An end-to-end system that forecasts my own blood glucose 1 to 2 hours ahead, fro
 People on insulin must guess where their glucose will be after a meal or a dose. Given the last glucose reading, smartwatch data, and the meals and insulin about to happen, predict glucose 15 minutes to 4 hours ahead, and raise alarms for lows and spikes.
 
 What makes it hard:
-- **Tiny data, one person:** 19 days of CGM at the start, growing to ~45 logged days.
-- **Noisy labels:** my sensor reads ~30% off finger-prick blood tests (measured).
+- **Tiny data, one participant:** 19 days of CGM at the start, growing to ~45 logged days.
+- **Noisy labels:** the participant's sensor reads ~30% off finger-prick blood tests (measured).
 - **Messy inputs:** meals logged as free text, often in Indian cooking terms.
 - **Three input setups:** A (CGM + watch + food/insulin), B (finger-prick meter + watch + food/insulin), C (meter + food/insulin only).
 

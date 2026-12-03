@@ -1,6 +1,6 @@
 # NIGHTLOW-1: overnight low + wake-up glucose at bedtime (2026-11-15)
 
-**Problem -> solution, why:** LOW-1 only looks up to 6 h ahead in the day; nothing answered "will I go low while I sleep 8-9 h fasted, and what will I wake up at?" -> At bedtime (Lantus time) the model predicts the glucose path hour by hour for 9 h, then gives the chance of a low (<70), a 1-3 h time range, and the wake-up value (8-9 h). Simple sign-limited model (insulin can only lower, food/milk only raise) because 18 nights is too few for anything bigger.
+**Problem -> solution, why:** LOW-1 only looks up to 6 h ahead in the day; nothing answered "will glucose go low during 8-9 h of fasted sleep, and what will it be at wake-up?" -> At bedtime (Lantus time) the model predicts the glucose path hour by hour for 9 h, then gives the chance of a low (<70), a 1-3 h time range, and the wake-up value (8-9 h). Simple sign-limited model (insulin can only lower, food/milk only raise) because 18 nights is too few for anything bigger.
 
 **Inputs (at bedtime):** glucometer reading; NovoRapid still on board (incl. doses planned up to 90 min after bed); carbs, fat+protein (FPU) eaten in last 4 h + bedtime snack; milk at bedtime (ml); HR mean last 15 min; raw steps last 3 h. Lantus is always ~28 u so it is in the baseline, not a separate input. No calories (as asked).
 **Date:** 15 Nov 2026. Trained on 18 Libre nights (27 Aug - 16 Sep), Libre divided by 0.72 to blood scale. Checked on 5 fingerstick nights (6-10 Nov).

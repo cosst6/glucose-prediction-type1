@@ -59,13 +59,14 @@ A **weighted step-specific MAE loss** that assigns higher penalty to predictions
 
 ## Results Summary
 
-| Horizon | MAE (mg/dL) |
-|---------|------------|
-| 30 min (6 steps) | Strong |
-| 60 min (12 steps) | Good |
-| 120 min (24 steps) | Moderate — active area of improvement |
+Phase 8 compared with persistence ("glucose stays the same"), on the same 6,657 test windows. Error in mg/dL; lower is better.
 
-Phase 8 showed strong 1-hour performance with degradation at the 2-hour mark — the focus of ongoing Phase 9 development.
+| Horizon | Persistence MAE / RMSE | Phase 8 MAE / RMSE | RMSE improvement |
+|---------|------------------------|--------------------|------------------|
+| 1 h | 37.65 / 54.76 | 37.62 / 51.09 | ~7% |
+| 2 h | 54.38 / 73.98 | 50.97 / 65.43 | ~12% |
+
+The model beats the baseline, but only modestly, and most clearly at 2 hours. A review also found data issues (mixed 5- and 15-minute time steps, three inputs that are always zero, a time-based rather than patient-level split) that affect these numbers. Full details, how the baseline was computed, and next steps are in **[EVALUATION.md](EVALUATION.md)**. Some details elsewhere in this README (patient counts, output length) are corrected there too.
 
 ---
 

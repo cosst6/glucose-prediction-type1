@@ -16,7 +16,7 @@ The short version is in [README.md](README.md). This page collects the parts of 
 | **Baselines and honest scoring** | Persistence ("glucose stays the same") and the current live model scored on the same windows every time. Gains under ~1 mg/dL on a few test days are called "within noise", not wins. Best live model: RMSE 20.5 / 28.3 mg/dL at 1 h / 2 h, about 15% better than persistence. |
 | **Time-order effects, leakage and drift** | No test day, or any later day, is ever in training. A low-glucose alarm that scored well on leave-one-day-out failed on a later unseen week (precision 13%), and I reported that instead of hiding it. |
 | **Auditing results** | Rebuilt the test set of my earlier public-data model and scored it against persistence on the same 6,657 windows. [EVALUATION.md](../EVALUATION.md) |
-| **Checking the ground truth** | Measured my glucose sensor against finger-prick blood tests: 30.2% MARD (average error as a percentage). Much of the "model error" was sensor error, so label noise sets the floor. |
+| **Checking the ground truth** | Measured the glucose sensor against finger-prick blood tests: 30.2% MARD (average error as a percentage). Much of the "model error" was sensor error, so label noise sets the floor. |
 | **Research on model behavior** | Classified 67 big misses by cause, ran permutation importance (how much error rises when one input is scrambled), and used learning curves to project how much more data would help. |
 | **Python, ML, statistics** | PyTorch GRU, gradient boosting, logistic regression, bounded least squares, bootstrap ensembles, quantile ranges, confusion matrices, AUC, sample-size planning (Riley 2020). |
 

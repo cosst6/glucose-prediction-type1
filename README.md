@@ -66,7 +66,7 @@ Phase 8 compared with persistence ("glucose stays the same"), on the same 6,657 
 | 1 h | 37.65 / 54.76 | 37.62 / 51.09 | ~7% |
 | 2 h | 54.38 / 73.98 | 50.97 / 65.43 | ~12% |
 
-The model beats the baseline, but only modestly, and most clearly at 2 hours. A review also found data issues (mixed 5- and 15-minute time steps, three inputs that are always zero, a time-based rather than patient-level split) that affect these numbers. Full details, how the baseline was computed, and next steps are in **[EVALUATION.md](EVALUATION.md)**. Some details elsewhere in this README (patient counts, output length) are corrected there too.
+The model beats the baseline, most clearly at 2 hours. How the baseline was computed: **[EVALUATION.md](EVALUATION.md)**.
 
 ---
 

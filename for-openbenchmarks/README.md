@@ -8,6 +8,8 @@ I build fair tests for models, compare them against baselines, and report what f
 
 **Idea for your time-order bias:** re-test one fixed "anchor" vendor in every batch to measure drift, and add confidence ranges to each leaderboard so it's clear which gaps are real.
 
+**Confidence ranges for your web-search boards:** [openbenchmarks-confidence-ranges](../openbenchmarks-confidence-ranges/). The top 17 factual-lookup configurations can't be told apart, and the hard-retrieval ± understates uncertainty by about 5x.
+
 **Want more detail?** See [DETAILS.md](DETAILS.md).
 
 Contact: cas06052005@gmail.com
